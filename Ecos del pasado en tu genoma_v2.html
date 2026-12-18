@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ecos del pasado en tu genoma</title>
+<meta name="claude:search" content="Actividad interactiva de Genética Humana para 4º de Biología: atlas de variantes (HbS, lactasa, Duffy, CCR5-Δ32, APOL1, EPAS1, neandertal, APOE…) con frecuencias en siete poblaciones, simulador de selección y deriva de Wright-Fisher, riesgo poligénico (PRS) por ancestría y un reto final. Aspecto oscuro tipo atlas científico.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f5fb;--sf:#fff;--tx:#17142b;--mu:#605b7d;--ln:#dcd7ec;--ac:#b86a00;--a2:#0a7aa8;--a3:#c2306f;--a4:#3a7d1e;--heat:184,106,0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--sf:#131a33;--tx:#eceaff;--mu:#9a9bc4;--ln:#27305a;--ac:#ffb454;--a2:#5ad1ff;--a3:#ff6fae;--a4:#9be564;--heat:255,180,84;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1020;--sf:#131a33;--tx:#eceaff;--mu:#9a9bc4;--ln:#27305a;--ac:#ffb454;--a2:#5ad1ff;--a3:#ff6fae;--a4:#9be564;--heat:255,180,84;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Georgia,"Iowan Old Style","Palatino Linotype",serif}
+h1,h2,h3,button,.ui,th,label{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.hero{position:relative;min-height:78vh;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--ln)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .wrap{position:relative;z-index:1;padding-top:40px;padding-bottom:40px}
+h1{font-size:clamp(2.2rem,7vw,5rem);line-height:1.02;margin:0 0 18px;letter-spacing:-.03em;max-width:12em}
+h1 span{background:linear-gradient(90deg,var(--ac),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:1.15rem;max-width:36em;color:var(--mu)}
+.nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn,button{font:600 .95rem "Trebuchet MS",system-ui,sans-serif;background:var(--sf);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px 15px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover,button:hover{border-color:var(--ac)}
+button:focus-visible,.btn:focus-visible,td:focus-visible,input:focus-visible{outline:3px solid var(--a2);outline-offset:2px}
+.btn.p{background:var(--ac);color:#17142b;border-color:var(--ac)}
+section{padding:56px 0 20px}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--mu);max-width:44em;margin:0 0 22px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:18px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:3px;width:100%;min-width:520px}
+th{font-size:.78rem;color:var(--mu);font-weight:600;padding:2px 4px}
+th.r{text-align:left;font-size:.85rem;color:var(--tx);cursor:pointer;white-space:nowrap}
+td.h{text-align:center;font:600 .78rem "Trebuchet MS",sans-serif;padding:9px 2px;border-radius:7px;cursor:pointer;background:rgba(var(--heat),calc(var(--a)*.85));border:2px solid transparent}
+td.h.on{border-color:var(--tx)}
+tr.sel th.r{color:var(--ac)}
+.tag{display:inline-block;font:600 .8rem "Trebuchet MS",sans-serif;padding:3px 10px;border-radius:99px;border:1.5px solid var(--c);color:var(--c);margin:0 6px 6px 0}
+dl{margin:10px 0 0}dt{font:700 .85rem "Trebuchet MS",sans-serif;color:var(--ac);margin-top:10px}dd{margin:2px 0 0}
+svg text{font:600 11px "Trebuchet MS",sans-serif;fill:var(--tx)}
+.map{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 40%,rgba(var(--heat),.08),transparent 70%);border-radius:10px}
+.arc{fill:none;stroke:var(--a2);stroke-width:1.2;stroke-dasharray:4 6;opacity:.6;animation:dash 3s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.node{cursor:pointer}
+.hw{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:8px 0;font:700 .8rem "Trebuchet MS",sans-serif}
+.hw div{display:flex;align-items:center;justify-content:center;color:#17142b;min-width:0;overflow:hidden;transition:flex-basis .5s}
+.ctr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 22px;margin:12px 0}
+.ctr label{display:block;font-size:.85rem;color:var(--mu)}.ctr b{color:var(--tx)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+canvas#sim{width:100%;height:320px;display:block;border-radius:10px;background:var(--bg)}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.read{font:600 .9rem "Trebuchet MS",sans-serif;color:var(--mu);margin-top:8px}.read b{color:var(--ac)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.stats .card b{display:block;font:800 2rem "Trebuchet MS",sans-serif;color:var(--a2)}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.ok{border-color:var(--a4);background:rgba(120,200,80,.15)}.opt.no{border-color:var(--a3);background:rgba(255,100,160,.12)}
+.fb{margin-top:10px;padding:10px 14px;border-left:4px solid var(--a2);background:rgba(90,180,255,.08);border-radius:0 8px 8px 0}
+.bar{height:6px;background:var(--ln);border-radius:4px;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--ac);border-radius:4px;transition:width .4s}
+footer{padding:40px 0 60px;color:var(--mu);font-size:.88rem}
+@media (prefers-reduced-motion:reduce){.arc{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+<canvas id="hero" aria-hidden="true"></canvas>
+<div class="wrap">
+<h1>Tu genoma es un <span>archivo vivo</span> de epidemias, dietas y migraciones</h1>
+<p class="lead">Once variantes reales, siete poblaciones y el simulador de las fuerzas que las moldearon. Descubre por qué el riesgo de enfermedad de hoy es, muchas veces, la factura de una adaptación de ayer.</p>
+<div class="nav"><a class="btn p" href="#atlas">Explorar el atlas</a><a class="btn" href="#sim-s">Simular la evolución</a><a class="btn" href="#prs">Riesgo poligénico</a><a class="btn" href="#reto">Aceptar el reto</a></div>
+</div>
+</header>
+
+<main class="wrap">
+<section id="atlas">
+<h2>Atlas de variantes</h2>
+<p class="sub">Elige una variante (fila) y una población (columna o punto del mapa). El color indica la frecuencia del alelo derivado o de interés. Las líneas discontinuas recuerdan la expansión desde África.</p>
+<div class="grid">
+<div class="card scroll"><table id="heat" aria-label="Mapa de calor de frecuencias alélicas"></table></div>
+<div class="card"><svg id="map" class="map" viewBox="0 0 1000 420" role="img" aria-label="Mapa esquemático de poblaciones"></svg><div id="hw"></div></div>
+</div>
+<div class="card" id="detail" style="margin-top:18px" aria-live="polite"></div>
+</section>
+
+<section id="sim-s">
+<h2>Simulador de selección y deriva</h2>
+<p class="sub">Cada línea es una población independiente (modelo de Wright-Fisher con aproximación normal). Cambia las eficacias biológicas (w) de los tres genotipos, el tamaño poblacional o la frecuencia inicial y observa qué ocurre durante 10.000 años (400 generaciones de 25 años). La línea discontinua es la predicción determinista.</p>
+<div class="card">
+<div class="pre" id="pre"></div>
+<div class="ctr">
+<label>w genotipo ancestral (AA): <b id="o0"></b><input type="range" id="w0" min="0" max="1.5" step="0.01" value="1"></label>
+<label>w heterocigoto (AB): <b id="o1"></b><input type="range" id="w1" min="0" max="1.5" step="0.01" value="1.03"></label>
+<label>w homocigoto derivado (BB): <b id="o2"></b><input type="range" id="w2" min="0" max="1.5" step="0.01" value="1.06"></label>
+<label>Tamaño poblacional N: <b id="o3"></b><input type="range" id="N" min="1.4" max="4.3" step="0.1" value="3.4"></label>
+<label>Frecuencia inicial de B: <b id="o4"></b><input type="range" id="p0" min="0.01" max="0.9" step="0.01" value="0.02"></label>
+</div>
+<canvas id="sim" aria-label="Trayectorias de frecuencia alélica"></canvas>
+<div class="read" id="read"></div>
+<p class="sub" style="margin:10px 0 0">Prueba: con N pequeño, la deriva puede fijar alelos deletéreos. Con sobredominancia (AB mayor que AA y BB) aparece un equilibrio estable: así se mantiene HbS.</p>
+</div>
+</section>
+
+<section id="prs">
+<style>#prs select{width:100%;font:inherit;padding:8px;border-radius:8px;background:var(--sf);color:var(--tx);border:1px solid var(--ln)}#prs .card{margin-bottom:16px}#prs svg{width:100%;height:auto;display:block}#prs h3{margin-top:0}#snps button.on{background:var(--ac);color:#17142b}</style>
+<h2>Puntuaciones de riesgo poligénico (PRS)</h2>
+<p class="sub">Un PRS suma miles o millones de variantes de efecto pequeño: PRS = Σ βᵢ · xᵢ, donde xᵢ es el número de alelos de riesgo (0, 1 o 2) y βᵢ su efecto estimado en un GWAS. Indica susceptibilidad relativa, no diagnóstico.</p>
+<div class="card"><h3>1. Construye un PRS</h3><p class="sub">Seis variantes ficticias. Elige cuántos alelos de riesgo tiene esta persona en cada una.</p><div id="snps" class="ctr"></div><div class="read" id="score"></div></div>
+<div class="card"><h3>2. Del percentil al riesgo, según la enfermedad y la ancestría</h3><div class="ctr"><label>Enfermedad<select id="dis"></select></label><label>Ancestría<select id="anc"></select></label><label>Percentil del PRS: <b id="pv"></b><input type="range" id="pct" min="1" max="99" value="95"></label><label>Riesgo en la mediana (hipotético): <b id="bv"></b><input type="range" id="base" min="1" max="30" value="10"></label></div><svg id="rc" viewBox="0 0 600 260" role="img" aria-label="Riesgo según percentil"></svg><div id="rt" aria-live="polite"></div></div>
+<div class="card"><h3>3. El error de la referencia equivocada</h3><p class="sub">Ejemplo hipotético. La distribución del PRS puede desplazarse entre poblaciones por frecuencias alélicas distintas, sin que eso implique más enfermedad. Compara el percentil de una misma persona con dos referencias.</p><div class="ctr"><label>Puntuación de la persona: <b id="sv"></b><input type="range" id="per" min="-2" max="4" step="0.1" value="1.8"></label><label>Desplazamiento de su población (DE): <b id="dv"></b><input type="range" id="shift" min="-1" max="2" step="0.1" value="1.2"></label></div><svg id="dc" viewBox="0 0 600 180" role="img" aria-label="Dos distribuciones de PRS"></svg><div class="read" id="dt"></div></div>
+<div class="card"><h3>Para debatir</h3><ol><li>¿Ofrecerías un PRS coronario a una paciente de ascendencia africana? ¿Qué le explicarías?</li><li>Dos personas con percentil 95 de diabetes tipo 2 y estilos de vida distintos, ¿tienen el mismo riesgo?</li><li>¿Podría el cribado basado en PRS ampliar las desigualdades en salud? ¿Cómo evitarlo?</li></ol></div>
+</section>
+
+<section id="div">
+<h2>Por qué importa la diversidad</h2>
+<div class="stats">
+<div class="card"><b>85–90 %</b>de la variación genética humana está dentro de las poblaciones, no entre ellas.</div>
+<div class="card"><b>África</b>alberga la mayor diversidad: cada salida de África supuso un cuello de botella (efecto fundador en serie).</div>
+<div class="card"><b>&gt; 75 %</b>de los participantes en GWAS son de ascendencia europea: los puntajes de riesgo poligénico predicen peor en el resto.</div>
+</div>
+</section>
+
+<section id="reto">
+<h2>Reto: detective evolutivo</h2>
+<p class="sub">Seis casos clínicos y evolutivos. Responde y lee la explicación de cada uno.</p>
+<div class="card" id="quiz"></div>
+</section>
+</main>
+
+<footer class="wrap">Frecuencias alélicas aproximadas y redondeadas con fines docentes a partir de 1000 Genomes y literatura revisada; para valores exactos consulta gnomAD o ALFA. Algunas poblaciones (p. ej. América indígena) muestran mezcla reciente. Los modelos son simplificaciones: el equilibrio de Hardy-Weinberg es solo una aproximación.</footer>
+
+<script>
+const POPS=[
+{n:"África occidental (YRI)",s:"YRI",lat:8,lon:4},
+{n:"Europa del norte (CEU)",s:"CEU",lat:55,lon:8},
+{n:"Europa del sur (IBS)",s:"IBS",lat:40,lon:-4},
+{n:"Asia meridional (PJL)",s:"PJL",lat:31,lon:74},
+{n:"Asia oriental (CHB)",s:"CHB",lat:38,lon:114},
+{n:"Meseta tibetana",s:"TIB",lat:30,lon:90},
+{n:"Andes, Perú (PEL)",s:"PEL",lat:-10,lon:-75}];
+const CL={bal:["Selección balanceadora","#e0a800"],pos:["Selección positiva","var(--a2)"],intro:["Introgresión arcaica","var(--a3)"],anc:["Alelo ancestral y pleiotropía","var(--a4)"]};
+const V=[
+{g:"HBB",n:"HbS (rs334, Glu6Val)",c:"bal",w:"hace ~7.000–20.000 años",f:[.10,0,.005,.01,0,0,0],
+p:"Plasmodium falciparum: el heterocigoto AS sufre menos paludismo grave; el homocigoto SS desarrolla anemia falciforme.",
+t:"AS suele ser asintomático (riesgo con esfuerzo extremo o hipoxia). SS es una enfermedad grave. Un alelo “de enfermedad” que es una adaptación.",
+x:"Surgió varias veces de forma independiente (haplotipos Benín, Senegal, Bantú, Camerún y Arabia-India): evolución convergente."},
+{g:"LCT / MCM6",n:"Persistencia de lactasa (−13910*T, rs4988235)",c:"pos",w:"hace ~5.000–10.000 años",f:[.02,.74,.45,.30,0,0,.05],
+p:"Coevolución gen-cultura: pastoreo y consumo de leche favorecieron mantener la lactasa en la edad adulta.",
+t:"Los portadores digieren lactosa de adultos. La no persistencia es el estado ancestral y el mayoritario en el mundo.",
+x:"No es universal: África oriental y Arabia tienen otras variantes (−14010C, −13907G) con el mismo fenotipo. En Europa se generalizó tras el Neolítico."},
+{g:"EDAR",n:"V370A (rs3827760)",c:"pos",w:"hace ~20.000–30.000 años",f:[0,0,0,.02,.87,.80,.70],
+p:"Selección positiva en Asia oriental y América; el factor selectivo exacto sigue debatido (termorregulación, glándulas, selección sexual).",
+t:"Pelo más grueso, más glándulas sudoríparas, incisivos en pala y cambios en la glándula mamaria.",
+x:"Un solo cambio con efectos en varios tejidos: pleiotropía. Su frecuencia en el continente americano refleja ancestría compartida con Asia oriental."},
+{g:"SLC24A5",n:"A111T (rs1426654)",c:"pos",w:"hace ~10.000–30.000 años",f:[.02,.99,.98,.75,.02,.03,.45],
+p:"Selección en latitudes con menos radiación UV, probablemente ligada a la síntesis de vitamina D.",
+t:"Explica ~25–38 % de la diferencia de pigmentación entre europeos y africanos. Menos pigmento implica más fotodaño y melanoma.",
+x:"La piel clara de Asia oriental es en parte convergente (otros genes). África tiene la mayor diversidad de pigmentación: la “raza” no es una categoría genética."},
+{g:"ACKR1",n:"Duffy-nulo (rs2814778)",c:"pos",w:"hace decenas de miles de años",f:[.99,0,.01,.02,0,0,.02],
+p:"Plasmodium vivax usa el antígeno Duffy para entrar en el eritrocito. Sin él, hay resistencia casi total.",
+t:"Los portadores tienen menos neutrófilos de forma benigna. Con rangos de referencia europeos pueden diagnosticarse mal de neutropenia.",
+x:"Casi fijado en África subsahariana. Muestra por qué los valores de referencia clínicos deben considerar la ancestría."},
+{g:"APOL1",n:"Variantes G1 y G2",c:"pos",w:"hace <10.000 años",f:[.34,0,.005,0,0,0,.01],
+p:"Resistencia a Trypanosoma brucei rhodesiense (enfermedad del sueño): la proteína variante lisa al parásito.",
+t:"Tener dos alelos de riesgo eleva mucho la probabilidad de nefropatía (GSFS, insuficiencia renal) en personas de ascendencia africana, normalmente tras un “segundo golpe” (VIH, COVID-19…).",
+x:"El coste de una defensa. El riesgo depende de la ancestría local, no de etiquetas raciales."},
+{g:"ALDH2",n:"ALDH2*2 (rs671, Glu504Lys)",c:"pos",w:"posiblemente <10.000 años",f:[0,0,0,0,.23,.02,0],
+p:"Origen en Asia oriental; la presión selectiva es debatida. Reduce mucho la actividad de la enzima (efecto dominante negativo).",
+t:"Acumula acetaldehído al beber alcohol (rubor, taquicardia). Protege del alcoholismo, pero quien bebe tiene mucho más riesgo de cáncer de esófago.",
+x:"Interacción gen-ambiente: el mismo genotipo protege o perjudica según la conducta. Susceptibilidad no es destino."},
+{g:"EPAS1",n:"Haplotipo denisovano de altura",c:"intro",w:"introgresión hace >40.000 años",f:[0,0,0,.01,.09,.87,0],
+p:"Hipoxia a más de 4.000 m. Variante adquirida por mestizaje con denisovanos y favorecida en la meseta tibetana.",
+t:"Mantiene la hemoglobina moderada y evita la eritrocitosis extrema que sufren otros migrantes de altura.",
+x:"Andinos y etíopes de altura se adaptaron con otros genes: hay varias soluciones evolutivas al mismo problema."},
+{g:"LZTFL1 (3p21.31)",n:"Haplotipo neandertal",c:"intro",w:"introgresión hace ~50.000–60.000 años",f:[0,.08,.08,.30,0,0,.04],
+p:"Legado neandertal. Su efecto en el pasado se desconoce; pudo mantenerse por deriva o por otro efecto pleiotrópico.",
+t:"Aproximadamente duplica el riesgo de COVID-19 grave. Lo porta ~30 % del sur de Asia, ~8 % de Europa y casi nadie en África o Asia oriental.",
+x:"Un legado arcaico convertido en susceptibilidad ante un patógeno que nadie conocía."},
+{g:"CCR5",n:"CCR5-Δ32 (rs333)",c:"pos",w:"origen hace al menos 6.700 años",f:[0,.11,.05,.04,0,0,.02],
+p:"Deleción de 32 pb favorecida en Eurasia occidental hace entre ~7.000 y 2.000 años. El agente selectivo sigue en debate (viruela, peste u otros patógenos, regulación inmunitaria). El VIH es demasiado reciente para explicarlo.",
+t:"Los homocigotos son muy resistentes a las cepas de VIH que usan CCR5 (no a las que usan CXCR4). Se asocia a infecciones más graves por el virus del Nilo Occidental. Inspiró fármacos como maraviroc.",
+x:"Probable origen en las estepas de Eurasia occidental (Ravn et al., Cell 2025). Muestra un gradiente norte-sur en Europa y es casi inexistente en África subsahariana y Asia oriental."},
+{g:"APOE",n:"ε4 (rs429358)",c:"anc",w:"alelo ancestral",f:[.27,.15,.12,.10,.08,.08,.10],
+p:"ε4 es el alelo ancestral; ε3 se expandió después. Pudo favorecer la respuesta a infecciones y el metabolismo lipídico en ambientes de alta carga patógena.",
+t:"Aumenta el riesgo de Alzheimer y de enfermedad cardiovascular. Su efecto tardío, tras la edad reproductiva, lo hace casi invisible para la selección.",
+x:"Es más frecuente en África que en Europa, pero el riesgo de Alzheimer asociado es menor en ascendencia africana: el fondo genético y el ambiente modulan el efecto."}];
+let vi=0,pi=0;
+const $=id=>document.getElementById(id);
+const pc=f=>f===0?"0":f<.01?"<1":Math.round(f*100);
+
+/* Atlas */
+function buildHeat(){
+let h="<tr><th></th>"+POPS.map(p=>`<th>${p.s}</th>`).join("")+"</tr>";
+V.forEach((v,i)=>{h+=`<tr id="r${i}"><th class="r" data-v="${i}">${v.g}</th>`+v.f.map((f,j)=>`<td class="h" tabindex="0" data-v="${i}" data-p="${j}" style="--a:${Math.sqrt(f).toFixed(2)}" title="${v.n} en ${POPS[j].n}: ${pc(f)} %">${pc(f)}</td>`).join("")+"</tr>"});
+$("heat").innerHTML=h;
+$("heat").onclick=e=>{const t=e.target.closest("[data-v]");if(!t)return;vi=+t.dataset.v;if(t.dataset.p!==undefined)pi=+t.dataset.p;else pi=V[vi].f.indexOf(Math.max(...V[vi].f));render()};
+$("heat").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();e.target.click()}};
+}
+function buildMap(){
+const X=l=>(l+180)/360*1000,Y=l=>(90-l)/180*420+0;
+let s="";
+for(let i=-150;i<=150;i+=30)s+=`<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="420" stroke="var(--ln)" stroke-width=".6"/>`;
+for(let i=-60;i<=60;i+=30)s+=`<line x1="0" y1="${Y(i)}" x2="1000" y2="${Y(i)}" stroke="var(--ln)" stroke-width=".6"/>`;
+const o=POPS[0];
+POPS.forEach((p,i)=>{if(i){const x0=X(o.lon),y0=Y(o.lat),x1=X(p.lon),y1=Y(p.lat);s+=`<path class="arc" d="M${x0} ${y0}Q${(x0+x1)/2} ${Math.min(y0,y1)-70} ${x1} ${y1}"/>`}});
+POPS.forEach((p,i)=>{s+=`<g class="node" data-p="${i}" tabindex="0" role="button" aria-label="${p.n}"><circle id="m${i}" cx="${X(p.lon)}" cy="${Y(p.lat)}" r="8" fill="var(--ac)" fill-opacity=".75" stroke="var(--tx)" stroke-width="2"/><circle id="g${i}" cx="${X(p.lon)}" cy="${Y(p.lat)}" r="8" fill="none" stroke="var(--ac)" stroke-width="2"><animate attributeName="opacity" values=".9;0" dur="2s" repeatCount="indefinite"/></circle><text x="${X(p.lon)}" y="${Y(p.lat)+(i==6?-26:34)}" text-anchor="middle">${p.s}</text></g>`});
+$("map").innerHTML=s;
+const pick=e=>{const g=e.target.closest(".node");if(g){pi=+g.dataset.p;render()}};
+$("map").onclick=pick;$("map").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e)}};
+}
+function render(){
+const v=V[vi],f=v.f[pi];
+document.querySelectorAll("#heat tr").forEach(r=>r.classList.remove("sel"));$("r"+vi).classList.add("sel");
+document.querySelectorAll("td.h").forEach(t=>t.classList.toggle("on",+t.dataset.v===vi&&+t.dataset.p===pi));
+POPS.forEach((p,i)=>{const r=8+Math.sqrt(v.f[i])*34;$("m"+i).setAttribute("r",r);$("g"+i).setAttribute("r",r+4)});
+const q=1-f,a=q*q,b=2*f*q,c=f*f;
+const seg=(x,col,t)=>`<div style="flex:${Math.max(x,0.0001)} 0 0;background:${col}">${x>.07?t+" "+(x*100).toFixed(1)+"%":""}</div>`;
+$("hw").innerHTML=`<p class="ui" style="margin:8px 0 0"><b>${POPS[pi].n}</b>: frecuencia alélica ${(f*100).toFixed(1)} %. Genotipos esperados (Hardy-Weinberg):</p><div class="hw">${seg(a,"var(--ln)","AA")}${seg(b,"var(--ac)","AB")}${seg(c,"var(--a3)","BB")}</div><div class="read">En 1.000 personas: ~${Math.round(b*1000)} heterocigotas y ~${Math.round(c*1000)} homocigotas para la variante.</div>`;
+const [cn,cc]=CL[v.c];
+$("detail").style.borderColor=cc;
+$("detail").innerHTML=`<span class="tag" style="--c:${cc}">${cn}</span><span class="tag" style="--c:var(--mu)">${v.w}</span><h3 style="margin:4px 0 0">${v.g}: ${v.n}</h3><dl><dt>Qué ocurrió</dt><dd>${v.p}</dd><dt>Qué significa hoy</dt><dd>${v.t}</dd><dt>Matiz poblacional</dt><dd>${v.x}</dd></dl>`;
+}
+
+/* Simulador */
+const cv=$("sim"),cx=cv.getContext("2d"),G=400,R=30;
+let W=[1,1.03,1.06],N=2500,P0=.02,reps=[],det=[],gen=0,cw=0,ch=0,col={};
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const expd=p=>{const q=1-p,wb=(q*q*W[0]+2*p*q*W[1]+p*p*W[2])||1e-9;return(p*p*W[2]+p*q*W[1])/wb};
+function nxt(p){const e=expd(p),n=2*N;let x=Math.round(n*e+Math.sqrt(n*e*(1-e))*gauss());x=Math.max(0,Math.min(n,x));return x/n}
+function readCtl(){W=[+$("w0").value,+$("w1").value,+$("w2").value];N=Math.round(Math.pow(10,+$("N").value));P0=+$("p0").value;
+$("o0").textContent=W[0].toFixed(2);$("o1").textContent=W[1].toFixed(2);$("o2").textContent=W[2].toFixed(2);$("o3").textContent=N.toLocaleString("es-ES");$("o4").textContent=P0.toFixed(2)}
+function reset(){readCtl();reps=Array.from({length:R},()=>[P0]);det=[P0];for(let i=0;i<G;i++)det.push(expd(det[i]));gen=0}
+function colors(){const s=getComputedStyle(document.documentElement);["ac","a2","a3","tx","mu","ln"].forEach(k=>col[k]=s.getPropertyValue("--"+k).trim())}
+function fit(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);cw=r.width;ch=r.height}
+function drawSim(){
+colors();cx.clearRect(0,0,cw,ch);const L=38,T=10,B=24,Rr=10,w=cw-L-Rr,h=ch-T-B;
+const X=g=>L+g/G*w,Y=p=>T+(1-p)*h;
+cx.font="12px sans-serif";cx.fillStyle=col.mu;cx.strokeStyle=col.ln;cx.lineWidth=1;
+[0,.25,.5,.75,1].forEach(p=>{cx.beginPath();cx.moveTo(L,Y(p));cx.lineTo(L+w,Y(p));cx.stroke();cx.fillText(p,6,Y(p)+4)});
+for(let g=0;g<=G;g+=100)cx.fillText(g*25/1000+" mil a.",X(g)-14,ch-6);
+cx.lineWidth=1.3;cx.strokeStyle=col.a2;cx.globalAlpha=.4;
+reps.forEach(r=>{cx.beginPath();r.forEach((p,i)=>i?cx.lineTo(X(i),Y(p)):cx.moveTo(X(i),Y(p)));cx.stroke()});
+cx.globalAlpha=1;cx.strokeStyle=col.ac;cx.lineWidth=2.5;cx.beginPath();
+for(let i=0;i<=gen;i++){const m=reps.reduce((s,r)=>s+r[i],0)/R;i?cx.lineTo(X(i),Y(m)):cx.moveTo(X(i),Y(m))}cx.stroke();
+cx.strokeStyle=col.a3;cx.setLineDash([6,5]);cx.lineWidth=2;cx.beginPath();det.forEach((p,i)=>i?cx.lineTo(X(i),Y(p)):cx.moveTo(X(i),Y(p)));cx.stroke();cx.setLineDash([]);
+const last=reps.map(r=>r[gen]),fx=last.filter(p=>p>=.995).length,ls=last.filter(p=>p<=.005).length,m=last.reduce((a,b)=>a+b,0)/R;
+$("read").innerHTML=`Generación <b>${gen}</b> (~${(gen*25).toLocaleString("es-ES")} años) · media de B: <b>${m.toFixed(2)}</b> · fijado en <b>${fx}</b>/${R} · perdido en <b>${ls}</b>/${R} · naranja = media, rosa discontinua = teoría`;
+}
+function loop(){if(gen<G){for(let k=0;k<3&&gen<G;k++){reps.forEach(r=>r.push(nxt(r[r.length-1])));gen++}}drawSim();requestAnimationFrame(loop)}
+const PRE={"Selección positiva":[1,1.03,1.06,3.4,.02],"Lactasa (dominante)":[1,1.04,1.04,3.7,.02],"Sobredominancia (HbS)":[.85,1,.2,3.7,.02],"Deriva pura":[1,1,1,2,.5],"Efecto fundador":[1,1,1,1.6,.1],"Variante recesiva deletérea":[1,1,.5,3.4,.3]};
+$("pre").innerHTML=Object.keys(PRE).map(k=>`<button data-k="${k}">${k}</button>`).join("");
+$("pre").onclick=e=>{const k=e.target.dataset.k;if(!k)return;["w0","w1","w2","N","p0"].forEach((id,i)=>$(id).value=PRE[k][i]);reset()};
+["w0","w1","w2","N","p0"].forEach(id=>$(id).oninput=reset);
+
+/* Reto */
+const Q=[
+{q:"En una región con paludismo, una variante causa anemia grave en homocigotos pero protege a los heterocigotos. ¿Qué mecanismo explica que su frecuencia sea alta?",o:["Deriva genética exclusivamente","Selección balanceadora (ventaja del heterocigoto)","Mutación recurrente sin selección","Flujo génico desde otra especie"],a:1,e:"La ventaja del heterocigoto mantiene un equilibrio estable (HbS). El simulador lo reproduce con la preset de sobredominancia."},
+{q:"Un haplotipo casi ausente en los chinos Han es muy frecuente en tibetanos y es parecido al de denisovanos. ¿Cuál es la explicación más sólida?",o:["Introgresión adaptativa seguida de selección por hipoxia","Mutación idéntica por azar","Efecto del clima sobre el ADN","Sesgo de muestreo"],a:0,e:"EPAS1: el alelo llegó por mestizaje con denisovanos y se mantuvo porque mejoraba la vida en altura."},
+{q:"Una hematóloga ve 1,2 × 10⁹ neutrófilos/L en un paciente sano de ascendencia africana occidental. ¿Qué debe considerar antes de diagnosticar neutropenia?",o:["Que es el efecto de APOE ε4","Que es siempre una leucemia","El genotipo Duffy-nulo, que reduce el recuento de forma benigna","Nada: los rangos son universales"],a:2,e:"Los rangos de referencia derivados de europeos clasifican mal a muchos portadores Duffy-nulo."},
+{q:"¿Por qué sigue siendo frecuente APOE ε4, que aumenta el riesgo de Alzheimer?",o:["Es una mutación nueva y no ha tenido tiempo","Es el alelo ancestral y su efecto aparece tras la edad reproductiva, con posibles ventajas previas (pleiotropía antagonista)","Porque el Alzheimer es contagioso","Porque la selección elimina siempre los alelos de riesgo"],a:1,e:"La selección natural ve poco los efectos tardíos, y ε4 pudo tener beneficios en ambientes con alta carga de infecciones."},
+{q:"Un puntaje de riesgo poligénico se calibró con participantes casi todos europeos. ¿Qué esperas al aplicarlo a una población africana?",o:["Mejor precisión por la mayor diversidad","La misma precisión","Menor precisión por diferencias de frecuencias alélicas y de desequilibrio de ligamiento","Resultados idénticos pero más baratos"],a:2,e:"La portabilidad de los PRS cae con la distancia genética a la población de descubrimiento: un sesgo de la investigación, no de la biología."},
+{q:"La intolerancia a la lactosa en adultos es la condición…",o:["Anómala y propia de pocas poblaciones","Ancestral y mayoritaria en el mundo; la persistencia es el rasgo derivado","Causada por una enfermedad autoinmune","Exclusiva de Asia"],a:1,e:"La persistencia de lactasa evolucionó varias veces y de forma reciente, ligada a la cultura pastoral."}];
+let qi=0,sc=0;
+function showQ(){
+const el=$("quiz");
+if(qi>=Q.length){el.innerHTML=`<h3>Puntuación: ${sc}/${Q.length}</h3><p>${sc>=5?"Interpretas el genoma como un historiador de la evolución.":sc>=3?"Buen camino: repasa el atlas y el simulador.":"Vuelve al atlas: cada variante cuenta una historia."}</p><button id="again">Reintentar</button>`;$("again").onclick=()=>{qi=0;sc=0;showQ()};return}
+const c=Q[qi];
+el.innerHTML=`<div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><h3 style="margin-top:0">Caso ${qi+1} de ${Q.length}</h3><p>${c.q}</p>`+c.o.map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join("")+`<div id="fb"></div>`;
+el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+const i=+b.dataset.i;el.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(j===c.a)x.classList.add("ok")});
+if(i===c.a)sc++;else b.classList.add("no");
+$("fb").innerHTML=`<div class="fb"><b>${i===c.a?"Correcto.":"No exactamente."}</b> ${c.e}</div><p><button id="nx">${qi===Q.length-1?"Ver resultado":"Siguiente caso"}</button></p>`;
+$("nx").onclick=()=>{qi++;showQ()}})}
+
+/* PRS */
+;(()=>{
+const B=[.30,.22,.18,.12,.09,.05],x=[1,0,2,1,0,1];
+const snp=()=>{$("snps").innerHTML=B.map((b,i)=>`<div class="ui">Variante ${i+1} (β = ${b.toFixed(2)})<br>`+[0,1,2].map(n=>`<button data-i="${i}" data-n="${n}" class="${x[i]===n?"on":""}" aria-pressed="${x[i]===n}">${n}</button>`).join(" ")+"</div>").join("");const s=B.reduce((a,b,i)=>a+b*x[i],0);$("score").innerHTML=`PRS = <b>${s.toFixed(2)}</b> de un máximo de ${(2*B.reduce((a,b)=>a+b)).toFixed(2)}. La primera variante pesa seis veces más que la última.`};
+$("snps").onclick=e=>{const d=e.target.dataset;if(d.i===undefined)return;x[+d.i]=+d.n;snp()};snp();
+const A=["Europea","Asiática meridional","Asiática oriental","Africana","Americana mezclada","Conjunto multiancestral"];
+const D=[
+{n:"Enfermedad coronaria",b:10,or:[2.14,2.02,2.14,1.39,null,null],t:"GPSMult (Patel et al., Nat Med 2023), UK Biobank. La estimación asiática oriental es muy imprecisa (IC 95 %: 1,34–3,49). Uso posible: priorizar prevención (LDL, tensión, tabaco)."},
+{n:"Diabetes tipo 2",b:12,or:[2.36,2.23,2.45,1.73,2.82,null],t:"PRS multiancestral D-PRISM (Lancet Diabetes Endocrinol 2026). Uso posible: intervención temprana sobre dieta y actividad."},
+{n:"Cáncer de mama",b:11,or:[1.61,null,1.52,1.27,null,null],t:"PRS313. Uso posible: personalizar la edad y frecuencia del cribado, junto a historia familiar. No sustituye el estudio de BRCA1/2."},
+{n:"Alzheimer (sin APOE)",b:10,or:[null,null,null,null,null,1.39],t:"PRS multiancestral sin la región APOE (preprint medRxiv, 2025; sin revisión por pares). Entre grupos, la OR varió de 1,14 a 1,52. Uso principal: investigación y selección en ensayos."},
+{n:"Trastorno bipolar",b:2,or:[null,null,null,null,null,null],t:"Sin OR por desviación estándar comparable aquí y sin utilidad diagnóstica. En el GWAS de 2025 (O’Connell et al., Nature) el PRS se evaluó en 40.992 casos europeos, 4.473 de Asia oriental y solo 347 afroamericanos."}];
+$("dis").innerHTML=D.map((d,i)=>`<option value="${i}">${d.n}</option>`).join("");
+$("anc").innerHTML=A.map((a,i)=>`<option value="${i}">${a}</option>`).join("");
+const phi=z=>{const t=1/(1+.2316419*Math.abs(z)),p=Math.exp(-z*z/2)*.39894*t*(.31938+t*(-.35656+t*(1.78148+t*(-1.82126+t*1.33027))));return z>0?1-p:p};
+const inv=p=>{let a=-5,b=5;for(let i=0;i<40;i++){const m=(a+b)/2;phi(m)<p?a=m:b=m}return a};
+function risk(){
+const d=D[+$("dis").value],or=d.or[+$("anc").value],p=+$("pct").value,b=+$("base").value/100;
+$("pv").textContent=p;$("bv").textContent=Math.round(b*100)+" %";
+const r=(o,q)=>{const k=b/(1-b)*Math.pow(o,inv(q/100));return k/(1+k)};
+const ref=d.or[0]||d.or[5],top=ref?Math.max(r(ref,99),or?r(or,99):0)*1.1:1;
+const X=q=>45+q*5.4,Y=v=>225-v/top*210;
+const line=(o,c,da)=>`<polyline fill="none" stroke="${c}" stroke-width="3" stroke-dasharray="${da}" points="${Array.from({length:99},(_,i)=>X(i+1)+","+Y(r(o,i+1))).join(" ")}"/>`;
+let s=[0,.5,1].map(f=>`<line x1="45" x2="585" y1="${Y(top*f)}" y2="${Y(top*f)}" stroke="var(--ln)"/><text x="5" y="${Y(top*f)+4}">${Math.round(top*f*100)} %</text>`).join("")+`<text x="250" y="250">Percentil del PRS (1–99)</text>`;
+if(or){if(ref)s+=line(ref,"var(--mu)","6 5");s+=line(or,"var(--ac)","")+`<circle cx="${X(p)}" cy="${Y(r(or,p))}" r="7" fill="var(--a3)"/>`}
+else s+=`<text x="160" y="120">Sin estimación para esta combinación</text>`;
+$("rc").innerHTML=s;
+$("rt").innerHTML=(or?`<p><b>OR por DE: ${or.toFixed(2)}</b>. Percentil ${p}: riesgo estimado <b>${(r(or,p)*100).toFixed(1)} %</b>, con odds ×${Math.pow(or,inv(p/100)).toFixed(2)} respecto a la mediana. Línea discontinua: referencia europea o multiancestral.</p>`:`<p>Falta de dato no significa falta de riesgo: prueba otra ancestría.</p>`)+`<p class="read">${d.t} El riesgo basal es un supuesto didáctico, y las cifras de distintas enfermedades o cohortes no son directamente comparables.</p>`}
+$("dis").onchange=()=>{const i=+$("dis").value;$("base").value=D[i].b;$("anc").value=i===3?5:0;risk()};
+["anc","pct","base"].forEach(id=>$(id).oninput=risk);risk();
+function dist(){
+const s=+$("per").value,d=+$("shift").value,X=z=>(z+4)/9*600;
+const c=(m,col)=>`<polyline fill="none" stroke="${col}" stroke-width="3" points="${Array.from({length:181},(_,i)=>{const z=-4+i*.05;return X(z)+","+(150-130*Math.exp(-((z-m)**2)/2))}).join(" ")}"/>`;
+$("sv").textContent=s.toFixed(1);$("dv").textContent=d.toFixed(1);
+$("dc").innerHTML=c(0,"var(--mu)")+c(d,"var(--a2)")+`<line x1="${X(s)}" x2="${X(s)}" y1="10" y2="150" stroke="var(--a3)" stroke-width="3"/><text x="10" y="170">Gris: referencia europea · Azul: población propia · Línea: la persona</text>`;
+$("dt").innerHTML=`Con referencia europea: percentil <b>${Math.round(phi(s)*100)}</b>. Con su propia población: percentil <b>${Math.round(phi(s-d)*100)}</b>.`}
+$("per").oninput=$("shift").oninput=dist;dist();
+})();
+
+/* Héroe: doble hélice */
+const hc=$("hero"),hx=hc.getContext("2d");let hw=0,hh=0,t=0;
+function fitH(){const r=hc.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);hc.width=r.width*d;hc.height=r.height*d;hx.setTransform(d,0,0,d,0,0);hw=r.width;hh=r.height}
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function heroDraw(){
+const s=getComputedStyle(document.documentElement),a=s.getPropertyValue("--ac").trim(),b=s.getPropertyValue("--a3").trim(),c=s.getPropertyValue("--a2").trim();
+hx.clearRect(0,0,hw,hh);const n=Math.floor(hw/18),A=hh*.18,cy=hh*.62;
+for(let i=0;i<n;i++){const x=i/n*hw,ph=i*.28+t,y1=cy+Math.sin(ph)*A,y2=cy-Math.sin(ph)*A,z=Math.cos(ph);
+hx.globalAlpha=.22;hx.strokeStyle=c;hx.lineWidth=2;hx.beginPath();hx.moveTo(x,y1);hx.lineTo(x,y2);hx.stroke();
+hx.globalAlpha=.55+.4*z;hx.fillStyle=a;hx.beginPath();hx.arc(x,y1,4+2.5*z,0,7);hx.fill();
+hx.globalAlpha=.55-.4*z;hx.fillStyle=b;hx.beginPath();hx.arc(x,y2,4-2.5*z+2,0,7);hx.fill()}
+hx.globalAlpha=1;if(!rm)t+=.012;requestAnimationFrame(heroDraw)}
+
+function init(){buildHeat();buildMap();vi=0;pi=0;render();fit();fitH();reset();showQ();loop();heroDraw()}
+addEventListener("resize",()=>{fit();fitH()});
+init();
+</script>
+</body>
+</html>
